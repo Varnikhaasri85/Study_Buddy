@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fce7f3">
+<meta name="description" content="A pink study companion with focus sessions, app-limit guidance and semester progress tracking.">
+<link rel="manifest" href="manifest.json">
+<title>Varni's Study Buddy</title>
+<style>
+:root{--pink:#db2777;--deep:#9d174d;--pale:#fff1f7;--soft:#fce7f3;--ink:#51233f;--muted:#8d637b;--line:#f3c9df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#fff8fc,#fdf0f7);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+header{padding:25px 16px 20px;background:linear-gradient(120deg,#fbcfe8,#fce7f3 65%,#fff);border-bottom:1px solid var(--line)}
+.wrap{max-width:940px;margin:auto;padding:0 15px}h1{margin:0;color:var(--deep);font-size:clamp(27px,5vw,38px)}header p{margin:4px 0 0;color:#85446b}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:15px 0 5px}.tab{border:1px solid var(--line);background:#fff;color:var(--deep);padding:9px 13px;border-radius:99px;font-weight:700;cursor:pointer}.tab.active{background:var(--deep);color:white}
+.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0;box-shadow:0 6px 22px #9d174d0b}
+h2{font-size:20px;color:var(--deep);margin:0 0 10px}h3{font-size:16px;color:var(--deep);margin:14px 0 6px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--pale);border-radius:14px;padding:12px}.stat strong{display:block;color:var(--deep);font-size:24px}
+.progress{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#f9a8d4,#db2777);width:0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f9e4ef}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--pink);margin-top:3px}.task.done span{text-decoration:line-through;color:#a58a9b}
+button,.button{font:inherit;border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.primary{background:var(--pink);color:#fff}.secondary{background:var(--soft);color:var(--deep)}.danger{background:#fff1f2;color:#be123c}
+.quote{text-align:center;color:var(--deep);font-size:20px;font-weight:700;padding:9px}
+.clock{text-align:center;font-size:clamp(60px,13vw,88px);font-weight:850;letter-spacing:2px;color:var(--deep);font-variant-numeric:tabular-nums;margin:5px 0}
+.timer{text-align:center;padding:22px}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+input[type=text],textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:#fff}
+.notice{background:#fff7ed;border:1px solid #fed7aa;border-radius:13px;padding:12px;color:#9a3412;font-size:14px}
+.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}.pill{display:inline-block;background:#fce7f3;color:#9d174d;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Study Buddy 🎀</h1><p>Your pink study companion · First Semester 2026–27</p></div></header>
+<div class="wrap">
+<nav>
+<button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="syllabus">Syllabus</button><button class="tab" data-tab="focus">Focus room</button><button class="tab" data-tab="practical">Practicals</button><button class="tab" data-tab="notes">Notes & backup</button>
+</nav>
+<main>
+<section id="home" class="view">
+<div class="panel"><div class="quote" id="quote">You don't have to do everything today. Just begin. 💗</div><p class="muted" style="text-align:center">Small, steady progress counts. Be kind to yourself while you work.</p></div>
+<div class="panel"><h2>Your semester progress</h2><div class="stats"><div class="stat"><strong id="doneCount">0/35</strong><span class="muted">Units completed</span></div><div class="stat"><strong id="percent">0%</strong><span class="muted">Syllabus done</span></div><div class="stat"><strong id="sessions">0</strong><span class="muted">Focus sessions</span></div></div><div class="progress" style="margin-top:13px"><span id="overallBar"></span></div></div>
+<div class="panel"><h2>Today's gentle plan</h2><div id="todayTasks"></div><button class="primary" onclick="showTab('focus')">Start a 50-minute focus session</button></div>
+<div class="panel"><h2>Important dates</h2>
+<div class="task"><span>Dec 22</span><span>C Programming practical</span></div>
+<div class="task"><span>Dec 24</span><span>Physics practical</span></div>
+<div class="task"><span>Dec 25–26</span><span>Rameswaram trip — planned study break 💗</span></div>
+<div class="task"><span>Dec 27 – Jan 2 afternoon</span><span>Main theory syllabus preparation</span></div>
+<div class="task"><span>Jan 4, 5 or 6</span><span>Possible ECE / EEE / Workshop practical</span></div>
+<div class="task"><span>Jan 6–8</span><span>Expected theory exam starting window; confirm official timetable</span></div>
+</div>
+</section>
+<section id="syllabus" class="view hidden">
+<div class="panel"><h2>35-unit syllabus checklist</h2><p class="muted">Tick a unit after you've studied it properly. Progress saves automatically in this browser.</p><div class="stats"><div class="stat"><strong id="syllDone">0/35</strong><span class="muted">Completed</span></div><div class="stat"><strong id="syllPercent">0%</strong><span class="muted">Progress</span></div></div><div class="progress" style="margin:12px 0 18px"><span id="syllBar"></span></div><div id="subjects"></div></div>
+</section>
+<section id="focus" class="view hidden">
+<div class="panel timer"><h2>50-minute focus room 🌷</h2><p class="muted">Choose one task. Put your phone away or enable your device's app limits, then begin.</p>
+<div class="clock" id="clock">50:00</div><div class="muted" id="timerMode">Focus time</div>
+<div class="actions"><button class="primary" id="startPause">Start focus</button><button class="secondary" id="resetTimer">Reset</button><button class="secondary" id="skipBreak">Skip break</button></div>
+<div class="notice" id="focusNudge">Focus agreement: no social scrolling during this session. If you feel distracted, write it down and return to your task. You can pause the timer, but try to finish the session before checking your phone.</div>
+<p class="muted" id="timerMessage">After 50 minutes, take a 10-minute break. A completed focus session earns one star.</p></div>
+<div class="panel"><h2>My focus task</h2><input id="focusGoal" type="text" placeholder="Example: Complete Mathematics Unit 1 exercises"><p class="muted">A clear task makes it easier to start.</p></div>
+<div class="panel"><h2>Distraction limits</h2><p>Study Buddy can remind you, but a website cannot directly block other apps or force your phone into Focus mode.</p>
+<h3>On Android</h3><p class="muted">Open Settings → Digital Wellbeing & parental controls → Focus mode. Select distracting apps and set a schedule for your study hours.</p>
+<h3>On Windows</h3><p class="muted">Use Settings → System → Focus to start a focus session and silence notifications. You can also pause social-media notifications in each app.</p>
+</div>
+</section>
+<section id="practical" class="view hidden"><div class="panel"><h2>Practical preparation</h2><p class="muted">Tick tasks as you complete them. Confirm the final ECE/EEE/Workshop date with your college.</p><div id="practicalTasks"></div></div></section>
+<section id="notes" class="view hidden">
+<div class="panel"><h2>My study notes</h2><textarea id="notesText" rows="8" placeholder="Write exam updates, difficult topics or tomorrow's target..."></textarea><p class="muted">Notes save automatically on this device and browser.</p><button class="secondary" id="exportBtn">Export progress backup</button> <label class="secondary" for="importFile" style="display:inline-block;cursor:pointer">Import backup</label><input id="importFile" type="file" accept="application/json" class="hidden"><p id="backupStatus" class="muted"></p></div>
+<div class="panel"><h2>Your reminder 💗</h2><p>You don't need a perfect day. If you get distracted, gently return to the next small task. Consistency grows one restart at a time.</p></div>
+</section>
+</main><div class="footer">Made with encouragement for your semester journey 🌸</div>
+</div>
+<script>
+const KEY='varniSemesterPlanner2026_v1';
+const subjects=[['Mathematics',5],['Physics',5],['Chemistry',5],['C Programming',5],['Civil Engineering',2],['Mechanical Engineering',3],['English',5],['Tamil',5]];
+const practical=[
+'C practical — revise lab programs and outputs (Dec 21)',
+'Attend C Programming practical (Dec 22)',
+'Semester study after C practical (Dec 22 evening)',
+'Revise Physics experiments, record and viva (Dec 23 evening)',
+'Attend Physics practical (Dec 24)',
+'ECE — revise experiments, record and viva',
+'EEE — revise experiments, record and viva',
+'Workshop — drilling: class-taught process and safety',
+'Workshop — plumbing: class-taught process and safety',
+'Workshop — lathe: class-taught process and safety',
+'Workshop — carpentry: class-taught process and safety',
+'Workshop — welding: class-taught process and safety',
+'Organise practical records and check required materials'
+];
+const defaults={completed:{},practical:{},notes:'',sessions:0,focusGoal:''};
+let state={...defaults};
+try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&typeof old==='object')state={...defaults,...old,completed:old.completed||{},practical:old.practical||{}}}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderProgress()}
+function showTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function addCheck(container,label,key,obj,onSave){const row=document.createElement('label');row.className='task'+(obj[key]?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!obj[key];const span=document.createElement('span');span.textContent=label;cb.addEventListener('change',()=>{obj[key]=cb.checked;row.classList.toggle('done',cb.checked);onSave()});row.append(cb,span);container.append(row)}
+function renderSubjects(){const root=document.getElementById('subjects');root.innerHTML='';subjects.forEach(([name,count])=>{const section=document.createElement('div');const h=document.createElement('h3');h.textContent=name;section.append(h);for(let i=1;i<=count;i++)addCheck(section,'Unit '+i,name+'-'+i,state.completed,save);root.append(section)})}
+function renderPracticals(){const root=document.getElementById('practicalTasks');root.innerHTML='';practical.forEach((t,i)=>addCheck(root,t,'p'+i,state.practical,save))}
+function renderProgress(){const total=35,done=Object.values(state.completed).filter(Boolean).length,pct=Math.round(done/total*100);['doneCount','syllDone'].forEach(id=>document.getElementById(id).textContent=done+'/'+total);['percent','syllPercent'].forEach(id=>document.getElementById(id).textContent=pct+'%');['overallBar','syllBar'].forEach(id=>document.getElementById(id).style.width=pct+'%');document.getElementById('sessions').textContent=state.sessions}
+function renderToday(){const root=document.getElementById('todayTasks');root.innerHTML='';const pending=subjects.flatMap(([n,c])=>Array.from({length:c},(_,i)=>({n,k:n+'-'+(i+1),label:n+' — Unit '+(i+1)}))).filter(x=>!state.completed[x.k]).slice(0,3);if(!pending.length){root.textContent='All syllabus units are checked off. Great work!';return}pending.forEach(x=>addCheck(root,x.label,x.k,state.completed,()=>{save();renderToday()}))}
+renderSubjects();renderPracticals();renderProgress();renderToday();
+document.getElementById('notesText').value=state.notes;document.getElementById('notesText').addEventListener('input',e=>{state.notes=e.target.value;save()});
+document.getElementById('focusGoal').value=state.focusGoal;document.getElementById('focusGoal').addEventListener('input',e=>{state.focusGoal=e.target.value;save()});
+const quotes=['Start where you are. Use what you have. Do what you can. 💗','One focused session is a win. 🌷','Progress, not perfection. 🎀','You can do hard things one small step at a time.'];
+document.getElementById('quote').textContent=quotes[new Date().getDate()%quotes.length];
+let duration=50*60,remaining=duration,breakMode=false,running=false,interval=null;
+const clock=document.getElementById('clock'),startBtn=document.getElementById('startPause');
+function displayTime(){clock.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function stopTimer(){running=false;clearInterval(interval);interval=null;startBtn.textContent='Resume'}
+function startTimer(){if(running)return;running=true;startBtn.textContent='Pause';interval=setInterval(()=>{remaining--;displayTime();if(remaining<=0){stopTimer();if(!breakMode){state.sessions++;save();breakMode=true;duration=10*60;remaining=duration;document.getElementById('timerMode').textContent='10-minute break';document.getElementById('timerMessage').textContent='Nice work! Take a real break, stretch and drink some water.';document.getElementById('focusNudge').textContent='Your focus session is complete. Enjoy your break without guilt.';startBtn.textContent='Start break';}else{breakMode=false;duration=50*60;remaining=duration;document.getElementById('timerMode').textContent='Focus time';document.getElementById('timerMessage').textContent='Break finished. Ready for another focused session?';document.getElementById('focusNudge').textContent='Welcome back. Choose one task and begin when ready.';startBtn.textContent='Start focus';}displayTime();alert(breakMode?'Focus session complete! Time for a 10-minute break.':'Break complete. Ready for another focus session?');}},1000)}
+startBtn.addEventListener('click',()=>running?stopTimer():startTimer());
+document.getElementById('resetTimer').addEventListener('click',()=>{stopTimer();breakMode=false;duration=50*60;remaining=duration;document.getElementById('timerMode').textContent='Focus time';startBtn.textContent='Start focus';displayTime()});
+document.getElementById('skipBreak').addEventListener('click',()=>{stopTimer();breakMode=false;duration=50*60;remaining=duration;document.getElementById('timerMode').textContent='Focus time';startBtn.textContent='Start focus';displayTime()});
+document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='varni-study-buddy-backup.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('backupStatus').textContent='Backup downloaded. Keep it somewhere safe.'});
+document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x!=='object')throw Error();state={...defaults,...x,completed:x.completed||{},practical:x.practical||{}};save();renderSubjects();renderPracticals();renderToday();document.getElementById('notesText').value=state.notes;document.getElementById('focusGoal').value=state.focusGoal;document.getElementById('backupStatus').textContent='Backup restored.'}catch(err){document.getElementById('backupStatus').textContent='Could not read that backup file.'}});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+displayTime();
+</script>
+</body></html>
