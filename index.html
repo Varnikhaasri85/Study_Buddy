@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#f7a8cf">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fce7f3">
@@ -29,6 +32,13 @@ input[type=text],textarea{width:100%;padding:11px;border:1px solid var(--line);b
 </style>
 </head>
 <body>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
 <header><div class="wrap"><h1>Study Buddy 🎀</h1><p>Your pink study companion · First Semester 2026–27</p></div></header>
 <div class="wrap">
 <nav>
